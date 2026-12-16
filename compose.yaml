@@ -1,0 +1,27 @@
+services:
+  pocket-tts:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${WYOMING_PORT:-10200}:10200"
+    volumes:
+      - model-cache:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - --host
+      - 0.0.0.0
+      - --language
+      - "${TTS_LANGUAGE:-english}"
+      - --voices
+      - "${TTS_VOICES:-}"
+      - --threads
+      - "${TTS_THREADS:-1}"
+      - --log-level
+      - "${LOG_LEVEL:-INFO}"
+volumes:
+  model-cache:

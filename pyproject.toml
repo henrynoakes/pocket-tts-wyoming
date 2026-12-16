@@ -1,0 +1,26 @@
+[project]
+name = "pocket-tts-wyoming"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pocket-tts==4.0.1",
+    "torch==2.14.1+cpu",
+    "wyoming==1.12.0",
+]
+
+[tool.uv]
+package = false
+# Pocket TTS 4.0.1 calls Tokenizer.get_vocab_size(), removed in 1.0.
+constraint-dependencies = ["tokenizers==0.23.2", "huggingface-hub==1.32.0"]
+environments = ["sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64')"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100

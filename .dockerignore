@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!UPSTREAM.md
+!pocket_tts_wyoming/
+pocket_tts_wyoming/__pycache__/
